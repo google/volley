@@ -1,0 +1,11 @@
+name: Set up JDK 17
+description: Configures JDK 17 (Temurin) with Gradle caching.
+runs:
+  using: composite
+  steps:
+    - name: Set up JDK 17
+      uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+      with:
+        java-version: 17
+        distribution: 'temurin'
+        cache: 'gradle'

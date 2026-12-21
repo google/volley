@@ -33,4 +33,20 @@ afterEvaluate {
             }
         }
     }
+
+    def exitGateToken = providers.environmentVariable('AR_ACCESS_TOKEN').orNull
+    if (exitGateToken) {
+        publishing {
+            repositories {
+                maven {
+                    name = 'ExitGateArtifactRegistry'
+                    url = uri('https://us-maven.pkg.dev/oss-exit-gate-prod/volley--mavencentral')
+                    credentials {
+                        username = 'oauth2accesstoken'
+                        password = exitGateToken
+                    }
+                }
+            }
+        }
+    }
 }
